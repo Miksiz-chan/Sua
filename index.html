@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sua Gacha</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <section id="registration" class="card card-center">
+    <h1 class="title">Sua Gacha</h1>
+    <p class="muted">Короткая регистрация — чтобы Суа обращалась к тебе правильно.</p>
+
+    <div class="form">
+      <label class="label">Имя</label>
+      <input id="username" class="input" type="text" placeholder="Например: Алекс" maxlength="20" />
+
+      <label class="label">Пол</label>
+      <select id="gender" class="input">
+        <option value="male">Парень</option>
+        <option value="female">Девушка</option>
+      </select>
+
+      <button class="btn primary" id="startBtn">Начать</button>
+      <button class="btn danger" id="resetAllBtn" title="Сбросит всё сохранение">Сбросить сохранение</button>
+    </div>
+  </section>
+
+  <section id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <div class="brand-title">Sua Gacha</div>
+          <div class="brand-sub" id="helloLine"></div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="wallet">
+          <div class="wallet-label">Валюта</div>
+          <div class="wallet-value"><span id="currency">0</span> ✦</div>
+        </div>
+
+        <button class="btn icon" id="themeToggle" title="Сменить тему">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="gacha">Гача</button>
+      <button class="tab" data-tab="mine">Шахта</button>
+      <button class="tab" data-tab="collection">Коллекция</button>
+    </nav>
+
+    <main class="content">
+      <section id="tab-gacha" class="tabpage">
+        <div class="grid2">
+          <div class="card">
+            <h2 class="h2">Гача</h2>
+            <p class="muted">
+              Цена крутки: <b><span id="rollCost">25</span> ✦</b><br/>
+              Гарант 5★: каждые <b>20</b>, гарант 6★: каждые <b>70</b>, софт-пити после <b>50</b>.
+            </p>
+
+            <div class="row">
+              <button class="btn primary big" id="rollBtn">Крутить</button>
+              <button class="btn ghost big" id="roll10Btn" title="Сделать 10 круток подряд">x10</button>
+            </div>
+
+            <div class="stats">
+              <div class="stat">
+                <div class="stat-label">Круток</div>
+                <div class="stat-value" id="rolls">0</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Пити 5★</div>
+                <div class="stat-value" id="pity5">0/20</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Пити 6★</div>
+                <div class="stat-value" id="pity6">0/70</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="h2">Результат</h2>
+
+            <div class="drop-stage">
+              <div id="fxOverlay" class="fx-overlay"></div>
+
+              <!-- button to return to x10 -->
+              <button id="backTo10Btn" class="btn ghost back10 hidden">← Назад к x10</button>
+
+              <div id="dropCard" class="drop-card">
+                <div id="dropRarity" class="drop-rarity">—</div>
+                <div id="dropContent" class="drop-content muted">Нажми “Крутить”</div>
+              </div>
+
+              <div id="multiResults" class="multi-results hidden"></div>
+            </div>
+
+            <div class="muted small" style="margin-top:10px;">
+              После x10 нажми на карточку — она откроется в “Результат”.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-mine" class="tabpage hidden">
+        <div class="grid2">
+          <div class="card">
+            <h2 class="h2">Шахта</h2>
+            <p class="muted">
+              Шахта даёт пассивный доход (валюта).<br/>
+              Клики добывают руду на склад (лимит в час). Руда приносит проценты каждые 10 секунд и продаётся вручную.
+            </p>
+
+            <div class="mine-panel">
+              <div class="mine-bg" id="mineBg">
+                <button class="mine-click" id="mineClick" title="Кликни, чтобы добыть руду">⛏️ Добыть</button>
+                <div class="mine-float" id="mineFloat"></div>
+              </div>
+
+              <div class="mine-stats">
+                <div class="stat">
+                  <div class="stat-label">Уровень шахты</div>
+                  <div class="stat-value" id="mineLevel">1</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Пассив/сек</div>
+                  <div class="stat-value" id="minePerSec">+0 ✦</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Лимит кликов/час</div>
+                  <div class="stat-value" id="mineCap">0/0</div>
+                </div>
+              </div>
+
+              <div class="mine-stats">
+                <div class="stat">
+                  <div class="stat-label">Инструменты</div>
+                  <div class="stat-value" id="toolsLevel">1</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Процент склада</div>
+                  <div class="stat-value" id="warehouseRate">0%</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">Стоимость склада</div>
+                  <div class="stat-value" id="warehouseValue">0 ✦</div>
+                </div>
+              </div>
+
+              <div class="row wrap">
+                <button class="btn primary" id="upgradeMineBtn">Улучшить шахту</button>
+                <button class="btn ghost" id="upgradeToolsBtn">Улучшить инструменты</button>
+                <button class="btn danger" id="sellAllBtn">Продать всё</button>
+              </div>
+
+              <div class="muted small" id="upgradeInfo"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="h2">Склад (руда)</h2>
+            <div id="oreList" class="ore-list"></div>
+            <div class="muted small">Доход со склада начисляется каждые 10 секунд.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-collection" class="tabpage hidden">
+        <div class="grid2">
+          <div class="card">
+            <h2 class="h2">История выпадений</h2>
+            <div id="history" class="history"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="h2">Фоточки для моей умнички <3</h2>
+            <div id="sixGallery" class="gallery muted">Пока пусто.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
